@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Pátio do Saber</title>
+<meta name="claude:search" content="Pátio do Saber: vitrine de jogos educativos em português com cara de shopping center moderno. Uma galeria de arcos iluminados mostra cada jogo como uma loja, com imagens reais, assunto, como se joga e botão para jogar. Dá para filtrar por assunto, sortear um jogo e copiar o link. Também mostra as próximas lojas, com álbuns de figurinhas digitais.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="O shopping dos jogos educativos do Prof. Carlos Tavares. Entre numa loja e jogue de graça, direto no navegador.">
+<meta property="og:title" content="Pátio do Saber"><meta property="og:type" content="website">
+<meta property="og:description" content="O shopping dos jogos educativos. Escolha uma loja, entre e jogue de graça.">
+<meta property="og:url" content="https://cincoregioes-star.github.io/patio-do-saber/">
+<meta property="og:image" content="https://cincoregioes-star.github.io/patio-do-saber/img/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23053b40'/%3E%3Cpath d='M6 26V14a5 5 0 0 1 10 0v12zm10 0V14a5 5 0 0 1 10 0v12z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--deep:#053b40;--sun:#ffd23f;--coral:light-dark(#d94a2b,#ff8a6b);--bg:light-dark(#fff,#04262a);--ink:light-dark(#082c30,#eefaf8);--soft:light-dark(#e3f4f1,#0a4046);--mute:light-dark(#41605f,#b2d0cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Lexend,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+img{display:block;max-width:100%}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+a,button{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:99px;background:var(--sun);color:#082c30;font-weight:600;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .in{display:flex;align-items:center;gap:28px;min-height:68px}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{color:var(--sun)}
+.logo{font-weight:700;font-size:19px;gap:10px;margin-right:auto}.logo svg{width:34px;height:34px}
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-block:clamp(28px,4vw,52px) 32px}
+.top h1{font-size:clamp(34px,5vw,60px);line-height:1.02}
+.top p{font-size:18px;color:#d3ecea;margin-bottom:18px}
+.arcs{display:flex;gap:12px;height:clamp(330px,46vh,440px)}
+.arc{position:relative;flex:1;border:0;padding:0;overflow:hidden;border-radius:999px 999px 0 0;background:#0a5a60;color:#fff;text-align:left;transition:flex .5s cubic-bezier(.2,.8,.2,1),border-radius .5s}
+.arc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arc span{position:absolute;inset:auto 0 0;padding:70px 14px 16px;font-weight:600;line-height:1.15;background:linear-gradient(#0000,#02191ce6 62%)}
+.arc:focus-visible{outline-offset:-5px}
+@media(hover:hover) and (min-width:761px){.arcs:not(:hover) .arc:nth-child(4),.arc:hover{flex:2.5;border-radius:180px 180px 0 0}}
+.ground{height:18px;background:var(--sun)}
+section{padding-block:clamp(48px,6vw,88px)}
+.head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:30px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--soft);font-weight:600}
+.bar [aria-pressed=true]{background:light-dark(#053b40,#ffd23f);color:light-dark(#fff,#082c30)}
+.shops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.shop{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--soft);transition:transform .25s}
+.shop:hover{transform:translateY(-5px)}
+.shops:not(.some) .shop:nth-child(-n+2),.shops:not(.some) .shop:nth-child(n+6){grid-column:span 3}
+.shop[hidden]{display:none}
+.shop img{width:100%;height:250px;object-fit:cover}
+.shops:not(.some) .shop:nth-child(-n+2) img{height:330px}
+#card-trilha img{object-position:50% 12%}
+.txt{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.txt h3{font-size:24px}.txt p{color:var(--mute);margin-bottom:12px}
+.kind{font-size:14px;font-weight:600;color:var(--coral)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.dark{background:var(--deep);color:#fff}
+.lead{max-width:60ch;margin:12px 0 30px;color:#d3ecea}
+.next{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.next div{border-radius:120px 120px 16px 16px;background:repeating-linear-gradient(#0c5359 0 11px,#0a474d 11px 13px);padding:92px 14px 22px;min-height:290px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.next b{font-size:18px;line-height:1.15;color:var(--sun)}.next span{font-size:14px;line-height:1.4}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px 64px}
+.prof ul{list-style:none;margin:0;padding:0;display:grid;gap:26px}.prof li p{color:var(--mute);margin-top:6px;max-width:58ch}
+.prof h3{font-size:22px}
+footer{background:var(--sun);color:#082c30;padding-block:34px}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}footer b{font-size:20px}
+dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:28px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#02191cd9}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--deep)}
+.pics img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:center}
+.pics img:only-child{flex-basis:100%}.pics:has(img+img) img{flex-basis:88%}
+.info{padding:26px clamp(18px,4vw,36px) 32px}.info h2{font-size:34px;margin:4px 0 10px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 26px}dt{font-size:14px;color:var(--mute)}dd{margin:2px 0 0;font-weight:600}
+.x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#082c30;font-size:24px;line-height:1}
+@media(max-width:1000px){.shops .shop,.shops:not(.some) .shop:nth-child(n){grid-column:span 3}.shops:not(.some) .shop:first-child{grid-column:span 6}.shops:not(.some) .shop:nth-child(2) img{height:250px}.next{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){nav .in{gap:16px}nav .hide{display:none}.top{grid-template-columns:minmax(0,1fr)}
+.arcs{height:330px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);scroll-padding-inline:16px;scrollbar-width:none}.arc{flex:0 0 200px;scroll-snap-align:start}.arc span{font-size:18px;padding-inline:18px}
+.prof{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shops .shop,.shops:not(.some) .shop:nth-child(n){grid-column:span 6}.shop img,.shops:not(.some) .shop:nth-child(-n+2) img{height:220px}.next{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<nav aria-label="Principal"><div class="in"><a class="logo" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 29V12a6.500 6.500 0 0 1 13 0v17z" fill="#ffd23f"/><path d="M17 29V12a6.500 6.500 0 0 1 13 0v17z" fill="#ff7a59"/></svg>Pátio do Saber</a><a href="#lojas">Lojas</a><a class="hide" href="#proximas">Próximas</a><a class="hide" href="#professor">Para o professor</a></div></nav>
+<header class="hero" id="inicio"><div class="in">
+<div class="top"><h1>Um shopping onde toda loja é um jogo para aprender</h1><div><p>Sete jogos educativos do Prof. Carlos Tavares. Escolha uma vitrine, entre e jogue de graça no navegador.</p><button class="btn" id="sorteio" type="button">Escolha um jogo por mim</button></div></div>
+<div class="arcs" id="arcs"></div></div><div class="ground"></div></header>
+<main>
+<section id="lojas"><div class="in"><div class="head"><h2>Todas as lojas</h2><div class="bar" id="bar" role="group" aria-label="Filtrar lojas por assunto"></div></div><div class="shops" id="shops"></div></div></section>
+<section class="dark" id="proximas"><div class="in"><h2>Próximas lojas a abrir</h2><p class="lead">O segundo andar será dos álbuns de figurinhas digitais e da Geografia.</p><div class="next" id="next"></div></div></section>
+<section id="professor"><div class="in prof"><h2>Para usar na sala de aula</h2><ul>
+<li><h3>Crie sua própria fase</h3><p>Na Trilha das Palavras, o professor escreve as palavras e as dicas da aula, e o jogo monta a cruzadinha.</p></li>
+<li><h3>Entre com a turma</h3><p>Beberibe em Blocos aceita um código da escola na tela de início e tem estudo separado por disciplina.</p></li>
+<li><h3>Abra antes da aula</h3><p>Os dois jogos do Ig têm cerca de 12 MB cada. Em internet lenta, carregue a página antes de a turma chegar.</p></li></ul></div></section>
+</main>
+<footer><div class="in"><b>Pátio do Saber</b><span>Prof. Carlos Tavares. Beberibe, Ceará.</span></div></footer>
+<dialog id="loja" aria-labelledby="lojaNome"></dialog>
+<script>
+{
+const base='https://cincoregioes-star.github.io/';
+// Para abrir uma loja nova: copie um bloco, troque os textos e ponha a imagem .webp na pasta img.
+// n nome, r endereço do jogo, i imagem, i2 segunda imagem (opcional), p parte da imagem que aparece no arco,
+// t assuntos do filtro, k tipo de jogo, d descrição, a o que se aprende, c no celular
+const lojas=[
+{n:'Beberibe em Blocos',r:'beberibe-em-blocos',i:'blocos',p:'50%',t:['Ceará','Matérias da escola'],k:'Mundo de construção',d:'Explore uma Beberibe feita de blocos, construa, estude por disciplina e conquiste 32 medalhas.',a:'Matérias da escola e o lugar onde se vive',c:'Abre no celular'},
+{n:'Reino do Respeito',r:'Reino-do-Respeito-Edicao-Aventura',i:'reino',i2:'reino-2',p:'50%',t:['Convivência'],k:'Combinar peças',d:'Combine peças em 200 fases e aprenda sobre respeito, empatia e combate ao bullying.',a:'Convivência e combate ao bullying',c:'Abre no celular'},
+{n:'Fazenda Financeira',r:'Fazenda_Alegre',i:'fazenda',i2:'fazenda-2',p:'30%',t:['Dinheiro'],k:'Simulador de fazenda',d:'Plante, colha e venda para entender poupança, juros, orçamento e reserva de emergência.',a:'Educação financeira',c:'Abre no celular'},
+{n:'Ig e os Guardiões',r:'Ig_e_os_Guardioes',i:'ig',i2:'ig-2',p:'48%',t:['Ceará'],k:'Plataforma',d:'Corra e pule com a iguana Ig, o tatu Tatá e o cachorro Sheldon, respondendo a perguntas no caminho.',a:'Perguntas e paisagens do Ceará',c:'Com o celular deitado'},
+{n:'Corrida de Beberibe',r:'Kart_dos_guardioes',i:'corrida',i2:'corrida-2',p:'50%',t:['Ceará'],k:'Corrida de kart 3D',d:'A turma do Ig agora pilota karts em três pistas, com copa, itens e derrapagem.',a:'Paisagens de Beberibe',c:'Com o celular deitado'},
+{n:'Trilha das Palavras',r:'trilha-das-palavras',i:'trilha',p:'50%',t:['Ceará','Matérias da escola'],k:'Palavras cruzadas',d:'Resolva palavras cruzadas sobre Beberibe e o Ceará em um mapa de 10 fases.',a:'Vocabulário e cultura do Ceará',c:'Abre no celular'},
+{n:'Guardiões de Beberibe',r:'guardioes-de-beberibe',i:'morrobranco',i2:'morrobranco-2',p:'50%',t:['Ceará'],k:'Combinar peças, protótipo',d:'Conheça, escute e cuide de Morro Branco em 6 fases, com figurinhas e certificado.',a:'Morro Branco e cuidado com o lugar',c:'Abre no celular'}];
+const proximas=[['Dupla Exclusão','36 figurinhas e 10 simulados sobre estudantes negros com deficiência'],['Combate ao Bullying','36 figurinhas, simulados e game'],['Álbum Reino do Respeito','50 figurinhas para continuar o jogo'],['Direitos da Criança (ECA)','36 figurinhas, um direito em cada uma'],['Profissões e Projeto de Vida','36 figurinhas para o Ensino Médio'],['Pangeia','58 exercícios de Geografia do 6º ao 9º ano']];
+const $=i=>document.getElementById(i),url=l=>base+l.r+'/';
+const jogar=l=>`<a class="btn" href="${url(l)}" target="_blank" rel="noopener" aria-label="Jogar ${l.n}">Jogar</a>`;
+$('arcs').innerHTML=lojas.map(l=>`<button class="arc" type="button" data-loja="${l.i}"><img src="img/${l.i}.webp" alt="" style="object-position:${l.p} 50%"><span>${l.n}</span></button>`).join('');
+$('shops').innerHTML=lojas.map(l=>`<article class="shop" id="card-${l.i}"><img src="img/${l.i}.webp" alt="Tela do jogo ${l.n}"><div class="txt"><span class="kind">${l.k}</span><h3>${l.n}</h3><p>${l.d}</p><div class="row">${jogar(l)}<button class="btn alt" type="button" data-loja="${l.i}" aria-label="Ver a loja ${l.n}">Ver loja</button></div></div></article>`).join('');
+$('next').innerHTML=proximas.map(([n,d])=>`<div><b>${n}</b><span>${d}</span></div>`).join('');
+const temas=['Todas',...new Set(lojas.flatMap(l=>l.t))];
+$('bar').innerHTML=temas.map((t,i)=>`<button type="button" data-t="${t}" aria-pressed="${!i}">${t}</button>`).join('');
+$('bar').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;const tudo=t===temas[0];$('shops').classList.toggle('some',!tudo);lojas.forEach(l=>$('card-'+l.i).hidden=!tudo&&!l.t.includes(t));document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))});
+const dlg=$('loja');
+const abre=l=>{dlg.innerHTML=`<button class="x" type="button" aria-label="Fechar">×</button><div class="pics" tabindex="0" aria-label="Imagens do jogo"><img src="img/${l.i}.webp" alt="Abertura do jogo ${l.n}">${l.i2?`<img src="img/${l.i2}.webp" alt="Outra tela do jogo ${l.n}">`:''}</div><div class="info"><span class="kind">${l.k}</span><h2 id="lojaNome">${l.n}</h2><p>${l.d}</p><dl><div><dt>O que trabalha</dt><dd>${l.a}</dd></div><div><dt>No celular</dt><dd>${l.c}</dd></div><div><dt>Preço</dt><dd>Grátis</dd></div></dl><div class="row">${jogar(l)}<button class="btn alt" type="button" id="copia">Copiar link</button></div></div>`;
+dlg.querySelector('.x').onclick=()=>dlg.close();
+$('copia').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(url(l));b.textContent='Link copiado'}catch{b.textContent=url(l).slice(8)}};
+if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-loja]');if(b)abre(lojas.find(l=>l.i===b.dataset.loja))});
+let ultimo;$('sorteio').onclick=()=>{const op=lojas.filter(l=>l!==ultimo);abre(ultimo=op[Math.floor(Math.random()*op.length)])};
+}
+</script></body></html>
