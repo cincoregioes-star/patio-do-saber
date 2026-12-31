@@ -55,7 +55,7 @@ section{padding-block:clamp(48px,6vw,88px)}
 .shops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
 .shop{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--soft);transition:transform .25s}
 .shop:hover{transform:translateY(-5px)}
-.shops:not(.some) .shop:first-child{grid-column:span 6}.shops:not(.some) .shop:nth-child(n+2):nth-child(-n+3){grid-column:span 3}
+.shops:not(.some) .shop:first-child{grid-column:span 6}.shops:not(.some) .shop:nth-child(n+2):nth-child(-n+7){grid-column:span 3}
 .shop[hidden]{display:none}
 .shop img{width:100%;height:250px;object-fit:cover}
 .shops:not(.some) .shop:nth-child(-n+3) img{height:330px}.shops:not(.some) .shop:first-child img{height:420px}
@@ -85,12 +85,13 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22
 @media(max-width:760px){nav .in{gap:16px}nav .hide{display:none}.top{grid-template-columns:minmax(0,1fr)}
 .arcs{height:330px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);scroll-padding-inline:16px;scrollbar-width:none}.arc{flex:0 0 200px;scroll-snap-align:start}.arc span{font-size:18px;padding-inline:18px}
 .prof{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:601px) and (max-width:1000px){.shops:not(.some) .shop:last-child{grid-column:span 6}}
 @media(max-width:600px){.shops .shop,.shops:not(.some) .shop:nth-child(n){grid-column:span 6}.shop img,.shops:not(.some) .shop:nth-child(-n+3) img{height:220px}.next{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr);gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <nav aria-label="Principal"><div class="in"><a class="logo" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 29V12a6.500 6.500 0 0 1 13 0v17z" fill="#ffd23f"/><path d="M17 29V12a6.500 6.500 0 0 1 13 0v17z" fill="#ff7a59"/></svg>Pátio do Saber</a><a href="#lojas">Lojas</a><a class="hide" href="#proximas">Próximas</a><a class="hide" href="#professor">Para o professor</a></div></nav>
 <header class="hero" id="inicio"><div class="in">
-<div class="top"><h1>Um shopping onde toda loja é um jogo para aprender</h1><div><p>Nove jogos educativos do Prof. Carlos Tavares. Escolha uma vitrine, entre e jogue de graça no navegador.</p><button class="btn" id="sorteio" type="button">Escolha um jogo por mim</button></div></div>
+<div class="top"><h1>Um shopping onde toda loja é um jogo para aprender</h1><div><p>Dez jogos educativos do Prof. Carlos Tavares. Escolha uma vitrine, entre e jogue de graça no navegador.</p><button class="btn" id="sorteio" type="button">Escolha um jogo por mim</button></div></div>
 <div class="arcs" id="arcs"></div></div><div class="ground"></div></header>
 <main>
 <section id="lojas"><div class="in"><div class="head"><h2>Todas as lojas</h2><div class="bar" id="bar" role="group" aria-label="Filtrar lojas por assunto"></div></div><div class="shops" id="shops"></div></div></section>
@@ -109,6 +110,7 @@ const base='https://cincoregioes-star.github.io/';
 // n nome, r endereço do jogo, i imagem, i2 segunda imagem (opcional), p parte da imagem que aparece no arco,
 // t assuntos do filtro, k tipo de jogo, d descrição, a o que se aprende, c no celular
 const lojas=[
+{n:'Museu dos Gênios',r:'museu-dos-genios',i:'museu',i2:'museu-2',p:'50%',t:['Ceará','Matérias da escola'],k:'Museu em 3D',d:'Entre pelo portão dourado, desvende 50 estátuas em cinco salões e conheça personalidades do mundo, do Brasil e do Ceará.',a:'História, ciência e cultura',c:'Abre no celular'},
 {n:'Castelo de Beberibe',r:'castelo-de-beberibe',i:'castelo',i2:'castelo-2',p:'50%',t:['Ceará','Matérias da escola'],k:'Reconstrução em 3D',d:'Atravesse o portal, ache os blocos com interrogação e reconstrua a cidade com Português e Matemática, até erguer o grande castelo.',a:'Língua Portuguesa e Matemática (2º, 5º e 9º ano)',c:'Abre no celular'},
 {n:'Beberibe em Blocos',r:'beberibe-em-blocos',i:'blocos',p:'50%',t:['Ceará','Matérias da escola'],k:'Mundo de construção',d:'Explore uma Beberibe feita de blocos, construa, estude por disciplina e conquiste 32 medalhas.',a:'Matérias da escola e o lugar onde se vive',c:'Abre no celular'},
 {n:'Reino do Respeito',r:'Reino-do-Respeito-Edicao-Aventura',i:'reino',i2:'reino-2',p:'50%',t:['Convivência'],k:'Combinar peças',d:'Combine peças em 200 fases e aprenda sobre respeito, empatia e combate ao bullying.',a:'Convivência e combate ao bullying',c:'Abre no celular'},
