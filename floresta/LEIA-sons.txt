@@ -1,4 +1,4 @@
-SONS QUE VOCÊ PODE ACRESCENTAR (o jogo toca sozinho quando o arquivo existir)
+SONS QUE VOCÊ PODE ACRESCENTAR (mande os arquivos para publicar)
 Sons dos animais (2 a 3 segundos cada): som/bichos/<nome>.mp3
 onca.mp3  ->  Onça-pintada
 tatupeba.mp3  ->  Tatu-peba

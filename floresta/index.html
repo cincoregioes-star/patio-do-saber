@@ -46,6 +46,15 @@ input{font:inherit;padding:11px;border-radius:10px;border:0;width:min(90%,320px)
 .oculto b{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font:800 40px system-ui;color:#ffd76a;text-shadow:0 2px 6px #000}
 #aviso{z-index:3500}
 @media(min-width:760px){#ficha{width:720px}#fDados{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}#fDados dt{margin:0}#fBicho{width:168px;height:126px}.sabia{margin:8px 0 4px}}
+#t0.on{display:flex;flex-direction:column;align-items:center;justify-content:space-between;max-width:none;min-height:100dvh;padding:12px 12px 0;overflow:hidden;background:linear-gradient(#0f2a1699,#0f2a1622 60%,#0000),url(img/hab/h3.webp) center bottom/cover}
+.painel{background:#0b1f10e0;border:2px solid #ffd76a;border-radius:22px;padding:10px 18px;width:min(100%,560px)}.painel h1{margin:2px 0}.painel p{margin:4px 0}.painel input{margin:4px}
+.progresso{height:10px;background:#ffffff26;border-radius:9px;overflow:hidden;margin:8px auto 0;max-width:340px}.progresso span{display:block;height:100%;background:linear-gradient(90deg,#ffd76a,#7cff8f)}
+.sec{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.sec button{background:#ffffff1f;color:#fff;padding:9px 12px;font-weight:700}
+#desfile{display:flex;align-items:flex-end;justify-content:center;width:100%;height:clamp(70px,17vh,150px);pointer-events:none;flex:0 0 auto}#desfile i{flex:0 1 200px;min-width:0;aspect-ratio:4/3;margin:0 -2px;background-repeat:no-repeat}
+@media(max-height:480px){#desfile{display:none}.painel h1{font-size:26px}.painel p{margin:2px 0}.painel .bt{padding:8px 16px;margin:3px}.progresso{display:none}}
+#ajuda li{text-align:left;margin:6px 0 6px 18px}
+#rev{background:#ffffff14;border-radius:16px;padding:10px;margin:10px auto;max-width:520px}#rev ul{list-style:none}#rev li{padding:3px 0}#rev b{color:#ffd76a}
+@media print{#rev{display:none}}
 #mata.on~#btBaixarApp{display:none!important}
 #topo{z-index:3000}
 #topo{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}#topo>*{pointer-events:auto;background:#08190ce6;color:#fff;padding:9px 13px;border-radius:12px}
@@ -56,22 +65,26 @@ dialog{margin:auto;border:3px solid #ffd76a;border-radius:18px;background:#fff8e
 @media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:fixed;inset:0}}
 </style></head><body>
 <section class="tela on" id="t0">
-<h1>Floresta do Saber</h1>
-<p>Ache a pergunta e a resposta. Cada par solta dois animais na floresta.<br>3 acertos seguidos dão um <b>coringa</b>!</p>
-<input id="nome" maxlength="40" placeholder="Seu nome (para o certificado)">
+<div class="painel"><h1>Floresta do Saber</h1>
+<p>Acerte os pares e povoe uma floresta sem jaulas.</p>
+<div class="progresso"><span id="barraP"></span></div><p id="prog"></p>
+<input id="nome" maxlength="40" placeholder="Seu nome (para o certificado)" aria-label="Seu nome">
+<p><b>Escolha o seu ano:</b></p>
 <div><button class="bt" data-ano="2">2º ano</button><button class="bt" data-ano="5">5º ano</button><button class="bt" data-ano="9">9º ano</button></div>
-<button class="bt" id="verm">🌳 Ver a floresta</button><button class="bt" data-cfg>⚙️ Configurações</button>
-<p><small>Criador: Prof. Carlos Tavares</small></p></section>
+<div class="sec"><button id="verm">🌳 Ver a floresta</button><button id="como">❓ Como jogar</button><button data-cfg>⚙️ Configurações</button><button id="novo">👤 Novo jogador</button></div>
+<p><small>Criador: Prof. Carlos Tavares</small></p></div>
+<div id="desfile" aria-hidden="true"></div></section>
 <section class="tela" id="t1"><h2 id="tit"></h2><div id="fases"></div><button class="bt" data-ir="t0">Voltar</button></section>
 <section class="tela" id="t2"><div id="barra"><button data-ir="t1">← Fases</button><span id="placar"></span><button id="coringa"></button><button id="verm2">🌳 Floresta</button><button data-cfg aria-label="Configurações">⚙️</button></div><p id="hab"></p><div id="mesa"></div></section>
 <section class="tela" id="t3"><div id="fim"></div></section>
 <div id="aviso" role="status"></div>
 <div id="mata"><div id="mundo"></div><div id="topo"><button id="sair">← Voltar ao jogo</button><span id="cont"></span><button data-cfg aria-label="Configurações">⚙️</button></div><div id="habitats"></div></div>
+<dialog id="ajuda"><h2>Como jogar</h2><ol><li>Toque em duas cartas: uma tem a <b>pergunta</b>, a outra a <b>resposta</b>.</li><li>Se combinarem, ficam abertas e <b>dois animais</b> ganham a floresta.</li><li>3 acertos seguidos dão um <b>coringa</b> 🃏, que solta um animal.</li><li>Com poucos erros você ganha 3 estrelas ⭐.</li><li>Na floresta, arraste para passear e toque num animal para conhecer a ficha dele.</li></ol><button class="bt">Entendi</button></dialog>
 <dialog id="cfg"><h2>Configurações</h2>
 <label><input type="checkbox" id="cMus"> Música</label><label>Volume da música<input type="range" id="vMus" min="0" max="100"></label>
 <label><input type="checkbox" id="cFx"> Efeitos e sons dos animais</label><label>Volume dos efeitos<input type="range" id="vFx" min="0" max="100"></label>
 <div class="ops"><button data-op="voltar">▶ Voltar</button><button data-op="floresta">🌳 Ver floresta</button><button data-op="fases">🗂 Fases</button><button data-op="repetir">↻ Recomeçar fase</button><button data-op="inicio">🏠 Início</button><button data-op="tela">⛶ Tela cheia</button><button data-op="sair">🚪 Sair para o Pátio</button></div></dialog>
 <dialog id="ficha"><i id="fBicho"></i><h2 id="fNome"></h2><p><em id="fSci"></em><br><b id="fOnde"></b></p><p id="fDest"></p><dl id="fDados"></dl><p class="sabia"><b>Você sabia?</b> <span id="fMais"></span></p>
 <div class="nav"><button id="fAnt" aria-label="Animal anterior">‹ Anterior</button><button id="fFechar">Fechar</button><button id="fProx" aria-label="Próximo animal">Próximo ›</button></div></dialog>
-<script src="animais.js?v=8"></script><script src="questoes.js?v=8"></script><script src="folhas.js?v=8"></script><script src="jogo.js?v=8"></script>
+<script src="animais.js?v=11"></script><script src="questoes.js?v=11"></script><script src="folhas.js?v=11"></script><script src="jogo.js?v=11"></script>
 </body></html>

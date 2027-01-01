@@ -12,13 +12,18 @@ document.addEventListener('click',()=>{comecou=true;fundo()},true);
 document.addEventListener('visibilitychange',fundo);
 function toca(n,v=.8){if(!S.fx)return;const a=new Audio('som/'+n+'.mp3');a.volume=v*S.volF/100;a.play().catch(()=>{})}
 /* Som de cada animal: basta colocar som/bichos/<id>.mp3 */
-const voz=id=>toca('bichos/'+id,1);
-function ir(t){document.querySelectorAll('.tela').forEach(e=>e.classList.toggle('on',e.id===t));$('aviso').style.display='none';if(t==='t1')mapa();scrollTo(0,0)}
+const SONS=[]; /* ids que já têm arquivo em som/bichos */
+const voz=id=>{if(SONS.includes(id))toca('bichos/'+id,1)};
+/* tela inicial: progresso e alguns animais passeando */
+function inicio(){$('prog').textContent=`🐾 ${S.livres.length} de 52 animais livres`;$('barraP').style.width=S.livres.length/.52+'%'}
+const DESFILE=['elefante','girafa','leao','zebra','onca','capivara'];
+function ir(t){document.querySelectorAll('.tela').forEach(e=>e.classList.toggle('on',e.id===t));$('aviso').style.display='none';if(t==='t1')mapa();if(t==='t0')inicio();scrollTo(0,0)}
 function quadro(el,id,k){const [f,l]=FOLHA[id];el.style.backgroundImage=`url(img/f${f}.webp)`;el.style.backgroundSize='400% 400%';el.style.backgroundPosition=`${k*100/3}% ${l*100/3}%`}
 let ano=2,fase=0,aberta=[],faltam=0,erros=0,seguidos=0,pontos=0,trava=false;
 const PARES=[6,7,6,7],INI=[0,12,26,38];
 function mapa(){$('tit').textContent=ano+'º ano';$('fases').innerHTML=Q[ano].map((f,i)=>{const e=S.fases[ano][i]||0,ok=i===0||S.fases[ano][i-1];return `<button class="bt" data-f="${i}" ${ok?'':'disabled'}>${ok?'':'🔒 '}Fase ${i+1}: ${f.m}<br><small>${f.h.replace(/ \(.*/,'')} · ${'★'.repeat(e)}${'☆'.repeat(3-e)}</small></button><br>`}).join('')}
-function jogar(i){fase=i;aberta=[];erros=seguidos=pontos=0;trava=false;faltam=PARES[i];
+let revisao=[];
+function jogar(i){revisao=[];fase=i;aberta=[];erros=seguidos=pontos=0;trava=false;faltam=PARES[i];
  const pares=emb(Q[ano][i].p).slice(0,PARES[i]),bichos=ANIMAIS.slice(INI[i],INI[i]+PARES[i]*2);
  let cartas=[];pares.forEach(([p,r],n)=>{cartas.push({n,t:'Pergunta',x:p},{n,t:'Resposta',x:r})});
  cartas.forEach((c,k)=>c.a=bichos[k]);
@@ -42,7 +47,8 @@ function virar(b,c){if(trava||b.classList.contains('v'))return;b.classList.add('
  const [[b1,c1],[b2,c2]]=aberta;aberta=[];
  if(c1.n===c2.n&&c1.t!==c2.t){seguidos++;pontos+=100*Math.min(seguidos,4);faltam--;b1.classList.add('ok');b2.classList.add('ok');toca('certo');
   [c1.a,c2.a].forEach((a,k)=>{solta(a.id);setTimeout(()=>voz(a.id),400+k*900)});
-  let m=`🐾 ${c1.a.n} e ${c2.a.n} estão livres na floresta!`;
+  const p=c1.t==='Pergunta'?c1:c2,r=p===c1?c2:c1,liga=Q[ano][fase].m==='Matemática'&&/^[\d√∛(]/.test(p.x)?' = ':' → ';revisao.push([p.x,liga,r.x]);
+  let m=`✔ <b>${p.x}${liga}${r.x}</b><br>🐾 ${c1.a.n} e ${c2.a.n} estão livres!`;
   if(seguidos%3===0){S.cor++;m+='<br><b>🃏 Combo! Você ganhou um coringa.</b>';toca('surpresa')}
   avisar(m);salvar();placar();if(!faltam)setTimeout(vencer,1600)}
  else{seguidos=0;erros++;trava=true;toca('erro',.5);placar();setTimeout(()=>{[b1,b2].forEach(e=>{e.classList.remove('v');e.setAttribute('aria-label','Carta fechada')});trava=false},2200)}}
@@ -54,6 +60,7 @@ function vencer(){const e=erros<=PARES[fase]?3:erros<=PARES[fase]*2?2:1;S.fases[
  const fim=Q[ano].every((_,i)=>S.fases[ano][i]);toca(fim?'vitoria':'fase');if(fim)setTimeout(()=>toca('fogos'),900);
  const nome=(S.nome||'Explorador(a)').replace(/[<>&]/g,'');
  $('fim').innerHTML=(fim&&fase===3?`<div id="cert"><h2 style="color:#8a5e06">Certificado de Guardião da Floresta</h2><p><b>${nome}</b> completou a Floresta do Saber do <b>${ano}º ano</b>, com ${S.livres.length} animais livres.</p><p><small>Criador: Prof. Carlos Tavares</small></p></div><button class="bt" onclick="print()">Imprimir</button>`:`<h2>Fase concluída! ${'★'.repeat(e)}${'☆'.repeat(3-e)}</h2><p>${pontos} pontos · ${S.livres.length} de 52 animais na floresta</p>`)
+ +`<div id="rev"><h3>📘 O que você aprendeu</h3><ul>${revisao.map(([p,l,r])=>`<li>${p}${l}<b>${r}</b></li>`).join('')}</ul></div>`
  +(fase<3?`<button class="bt" data-f="${fase+1}">Próxima fase ▶</button>`:'')+`<button class="bt" data-f="${fase}">Jogar de novo</button><button class="bt" data-mata>🌳 Ver a floresta</button><button class="bt" data-ir="t1">Fases</button>`;ir('t3')}
 /* ---------- floresta: passeio lateral por 8 habitats, cada animal no seu ambiente ---------- */
 const HAB=[
@@ -141,3 +148,11 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-cfg]')){abreCfg
  if(M.classList.contains('on'))$('sair').click();
  if(op==='fases')ir('t1');if(op==='inicio')ir('t0');if(op==='repetir')jogar(fase)});
 $('nome').value=S.nome;
+
+$('desfile').innerHTML=DESFILE.map(()=>'<i></i>').join('');let passoT=0;
+setInterval(()=>{if(!$('t0').classList.contains('on')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;passoT++;[...$('desfile').children].forEach((e,k)=>quadro(e,DESFILE[k],(passoT+k)%3))},230);
+[...$('desfile').children].forEach((e,k)=>quadro(e,DESFILE[k],0));inicio();
+$('como').onclick=()=>$('ajuda').showModal();$('ajuda').querySelector('button').onclick=()=>$('ajuda').close();
+/* em computador da escola, cada aluno começa a sua floresta do zero (pede confirmação no segundo toque) */
+let certeza=0;$('novo').onclick=()=>{const b=$('novo');if(!certeza){b.textContent='Toque de novo para apagar o progresso';certeza=setTimeout(()=>{certeza=0;b.textContent='👤 Novo jogador'},4000);return}
+ clearTimeout(certeza);certeza=0;Object.assign(S,{nome:'',livres:[],fases:{2:[],5:[],9:[]},cor:0});salvar();$('nome').value='';b.textContent='👤 Novo jogador';inicio();avisar('Pronto! A floresta está esperando um novo explorador.')};
