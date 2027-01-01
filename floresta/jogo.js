@@ -1,6 +1,7 @@
 const $=i=>document.getElementById(i),emb=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
-let S={nome:'',mudo:false,livres:[],fases:{2:[],5:[],9:[]},cor:0};
+let S={nome:'',mudo:false,livres:[],mus:true,fx:true,volM:70,volF:90,fases:{2:[],5:[],9:[]},cor:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('floresta')||'{}'))}catch{}
+if(S.mudo){S.mus=S.fx=false;delete S.mudo}
 const salvar=()=>{try{localStorage.setItem('floresta',JSON.stringify(S))}catch{}};
 /* Duas músicas de fundo (cartas e floresta): cada uma continua de onde parou, mesmo entre fases e visitas. */
 function trilha(arq,chave,vol){const a=new Audio('som/'+arq+'.mp3');a.loop=true;a.volume=vol;a.preload='auto';let pronto=false;
@@ -8,10 +9,10 @@ function trilha(arq,chave,vol){const a=new Audio('som/'+arq+'.mp3');a.loop=true;
  a.addEventListener('timeupdate',()=>{if(pronto&&Math.abs(a.currentTime-(S[chave]||0))>2){S[chave]=a.currentTime;salvar()}});return a}
 const musica=trilha('musica-fundo','tCartas',.3),musicaMata=trilha('musica-floresta','tMata',.4);
 let jogando=false;
-function fundo(){const m=$('mata').classList.contains('on'),quer=S.mudo||document.hidden?null:m?musicaMata:jogando?musica:null;
- [musica,musicaMata].forEach(a=>{if(a!==quer)a.pause()});if(quer&&quer.paused)quer.play().catch(()=>{})}
+function fundo(){const m=$('mata').classList.contains('on'),quer=!S.mus||document.hidden?null:m?musicaMata:jogando?musica:null;
+ musica.volume=.45*S.volM/100;musicaMata.volume=.6*S.volM/100;[musica,musicaMata].forEach(a=>{if(a!==quer)a.pause()});if(quer&&quer.paused)quer.play().catch(()=>{})}
 document.addEventListener('visibilitychange',fundo);
-function toca(n,v=.8){if(S.mudo)return;const a=new Audio('som/'+n+'.mp3');a.volume=v;a.play().catch(()=>{})}
+function toca(n,v=.8){if(!S.fx)return;const a=new Audio('som/'+n+'.mp3');a.volume=v*S.volF/100;a.play().catch(()=>{})}
 /* Som de cada animal: basta colocar som/bichos/<id>.mp3 */
 const voz=id=>toca('bichos/'+id,1);
 function ir(t){document.querySelectorAll('.tela').forEach(e=>e.classList.toggle('on',e.id===t));$('aviso').style.display='none';if(t==='t0')jogando=false;fundo();if(t==='t1')mapa();scrollTo(0,0)}
@@ -27,7 +28,17 @@ function jogar(i){fase=i;aberta=[];erros=seguidos=pontos=0;trava=false;faltam=PA
   b.innerHTML=`<span class="in"><span class="c"></span><span class="f"><small>${c.t}</small><b>${c.x}</b><i></i><small>${c.a.n}</small></span></span>`;
   quadro(b.querySelector('i'),c.a.id,0);const im=b.querySelector('i');im.style.aspectRatio='4/3';im.style.height='auto';im.style.width='74%';
   b.onclick=()=>virar(b,c);$('mesa').appendChild(b)});
- $('hab').textContent=Q[ano][i].h;placar();ir('t2');jogando=true;fundo();toca('abrir')}
+ $('hab').textContent=Q[ano][i].h;placar();ir('t2');arruma();jogando=true;fundo();toca('abrir')}
+/* duas fileiras na tela deitada; em pé, o arranjo com as maiores cartas sem precisar rolar */
+function arruma(){const m=$('mesa'),n=m.children.length;if(!n||!$('t2').classList.contains('on'))return;
+ const g=8,L=document.documentElement.clientWidth-16,A=innerHeight-m.getBoundingClientRect().top-scrollY-g;
+ const larg=c=>Math.floor(Math.min((L-g*(c-1))/c,(A-g*(Math.ceil(n/c)-1))/Math.ceil(n/c)*.75,260));
+ let c=Math.ceil(n/2);if(innerHeight>innerWidth)[3,4].forEach(k=>{if(larg(k)>larg(c))c=k});
+ m.style.gridTemplateColumns=`repeat(${c},${Math.max(56,larg(c))}px)`
+ /* texto comprido diminui até caber; se preciso, o desenho do animal encolhe */
+ m.querySelectorAll('.f').forEach(f=>{const t=f.querySelector('b'),i=f.querySelector('i'),cabe=()=>f.scrollHeight<=f.clientHeight+1&&f.scrollWidth<=f.clientWidth+1;
+  t.style.fontSize='';i.style.width='74%';for(let s=parseFloat(getComputedStyle(t).fontSize);!cabe()&&s>9;)t.style.fontSize=(--s)+'px';for(let w=74;!cabe()&&w>30;)i.style.width=(w-=8)+'%'})}
+addEventListener('resize',arruma);
 function placar(){$('placar').textContent=`Pontos ${pontos} · Faltam ${faltam}`;$('coringa').textContent=`🃏 ${S.cor}`;$('coringa').disabled=!S.cor}
 function virar(b,c){if(trava||b.classList.contains('v'))return;b.classList.add('v');b.setAttribute('aria-label',c.t+': '+c.x);toca('clique');aberta.push([b,c]);if(aberta.length<2)return;
  const [[b1,c1],[b2,c2]]=aberta;aberta=[];
@@ -87,5 +98,17 @@ $('verm').onclick=$('verm2').onclick=()=>abrirMata();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ano){ano=+b.dataset.ano;S.nome=$('nome').value.trim();salvar();ir('t1')}
  if(b.dataset.f!==undefined)jogar(+b.dataset.f);if(b.dataset.ir)ir(b.dataset.ir);if(b.dataset.mata!==undefined)abrirMata()});
-const btSom=()=>{$('som').textContent=S.mudo?'🔇 Som desligado':'🔊 Som ligado';fundo()};
-$('som').onclick=()=>{S.mudo=!S.mudo;salvar();btSom()};btSom();$('nome').value=S.nome;
+const C=$('cfg');
+const ajusta=()=>{S.mus=$('cMus').checked;S.fx=$('cFx').checked;S.volM=+$('vMus').value;S.volF=+$('vFx').value;salvar();fundo()};
+['cMus','cFx','vMus','vFx'].forEach(i=>$(i).oninput=ajusta);
+$('vFx').onchange=()=>toca('certo');
+function abreCfg(){$('cMus').checked=S.mus;$('cFx').checked=S.fx;$('vMus').value=S.volM;$('vFx').value=S.volF;
+ const mata=M.classList.contains('on');C.querySelector('[data-op=floresta]').hidden=mata;C.querySelector('[data-op=repetir]').hidden=!$('t2').classList.contains('on');C.querySelector('[data-op=fases]').hidden=$('t0').classList.contains('on');C.showModal()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-cfg]')){abreCfg();return}const o=e.target.closest('[data-op]');if(!o)return;const op=o.dataset.op;C.close();
+ if(op==='voltar')return;
+ if(op==='tela'){const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.())?.catch(()=>{});return}
+ if(op==='sair'){location.href='../';return}
+ if(op==='floresta'){abrirMata();return}
+ if(M.classList.contains('on'))$('sair').click();
+ if(op==='fases')ir('t1');if(op==='inicio')ir('t0');if(op==='repetir')jogar(fase)});
+$('nome').value=S.nome;
