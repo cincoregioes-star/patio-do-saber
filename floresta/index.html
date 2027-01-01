@@ -27,11 +27,13 @@ input{font:inherit;padding:11px;border-radius:10px;border:0;width:min(90%,320px)
 .f i{width:100%;height:40%;background:center/contain no-repeat}
 .carta.ok .f{box-shadow:0 0 16px #7cff8f;border-color:#1f8a3a}
 #aviso{position:fixed;left:50%;bottom:8px;pointer-events:none;transform:translateX(-50%);background:#08190cf2;border:2px solid #ffd76a;border-radius:16px;padding:10px 16px;width:min(94vw,520px);display:none;z-index:9}
-#mata{position:fixed;inset:0;display:none;background:#0f2a16;z-index:20;overflow:hidden;touch-action:none;cursor:grab}#mata.on{display:block}
-#mundo{position:absolute;left:0;top:0;width:2400px;height:1350px;background:url(img/floresta.webp) center/cover;will-change:transform}
-.bicho{position:absolute;width:170px;height:130px;margin:-65px 0 0 -85px;cursor:pointer;background:none;color:#fff}
-.bicho i{display:block;width:100%;height:100%;background-repeat:no-repeat}
-.bicho span{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);font-size:13px;background:#000a;padding:1px 8px;border-radius:9px;white-space:nowrap}
+#mata{position:fixed;inset:0;display:none;background:#0f2a16;z-index:20;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#mata.on{display:block}#mata.pegando{cursor:grabbing}
+#mundo{position:absolute;left:0;top:0;width:4640px;height:2520px;background:url(img/floresta.webp) 0 0/100% 100%;transform-origin:0 0;will-change:transform}
+.bicho{position:absolute;cursor:pointer;background:none;color:#fff}
+.bicho i{display:block;width:100%;height:100%;background-repeat:no-repeat;filter:drop-shadow(0 8px 5px #0007)}
+.bicho span{position:absolute;left:50%;top:97%;transform:translateX(-50%);font-size:20px;background:#000a;padding:1px 10px;border-radius:12px;white-space:nowrap}
+#habitats{position:absolute;bottom:8px;left:8px;right:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;z-index:3000}#habitats button{background:#08190ce6;color:#fff;padding:9px 12px;font-weight:700}
+#topo{z-index:3000}
 #topo{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}#topo>*{pointer-events:auto;background:#08190ce6;color:#fff;padding:9px 13px;border-radius:12px}
 dialog{margin:auto;border:3px solid #ffd76a;border-radius:18px;background:#fff8e4;color:#2d1d00;padding:18px;width:min(92vw,380px);text-align:center}dialog::backdrop{background:#000a}
 #cert{background:#fff8e4;color:#2d1d00;border:8px double #a8740c;border-radius:14px;padding:22px}
@@ -48,7 +50,7 @@ dialog{margin:auto;border:3px solid #ffd76a;border-radius:18px;background:#fff8e
 <section class="tela" id="t2"><div id="barra"><button data-ir="t1">← Fases</button><span id="placar"></span><button id="coringa"></button><button id="verm2">🌳</button></div><p id="hab"></p><div id="mesa"></div></section>
 <section class="tela" id="t3"><div id="fim"></div></section>
 <div id="aviso" role="status"></div>
-<div id="mata"><div id="mundo"></div><div id="topo"><button id="sair">← Voltar ao jogo</button><span id="cont"></span></div></div>
+<div id="mata"><div id="mundo"></div><div id="topo"><button id="sair">← Voltar ao jogo</button><span id="cont"></span></div><div id="habitats"><button data-h="0">Brasil</button><button data-h="1">Amazônia</button><button data-h="2">África</button><button data-h="3">Ásia e Polo</button><button data-z="1.25" aria-label="Aproximar">＋</button><button data-z="0.8" aria-label="Afastar">－</button></div></div>
 <dialog id="ficha"><h2></h2><p></p><p></p><button class="bt">Fechar</button></dialog>
 <script src="animais.js"></script><script src="questoes.js"></script><script src="folhas.js"></script><script src="jogo.js"></script>
 </body></html>

@@ -1,5 +1,4 @@
 SONS QUE VOCÊ PODE ACRESCENTAR (o jogo toca sozinho quando o arquivo existir)
-Música de fundo: som/musica-fundo.mp3
 Sons dos animais (2 a 3 segundos cada): som/bichos/<nome>.mp3
 onca.mp3  ->  Onça-pintada
 tatupeba.mp3  ->  Tatu-peba
