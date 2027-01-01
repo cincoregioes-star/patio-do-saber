@@ -57,40 +57,59 @@ function vencer(){const e=erros<=PARES[fase]?3:erros<=PARES[fase]*2?2:1;S.fases[
  const nome=(S.nome||'Explorador(a)').replace(/[<>&]/g,'');
  $('fim').innerHTML=(fim&&fase===3?`<div id="cert"><h2 style="color:#8a5e06">Certificado de Guardião da Floresta</h2><p><b>${nome}</b> completou a Floresta do Saber do <b>${ano}º ano</b>, com ${S.livres.length} animais livres.</p><p><small>Criador: Prof. Carlos Tavares</small></p></div><button class="bt" onclick="print()">Imprimir</button>`:`<h2>Fase concluída! ${'★'.repeat(e)}${'☆'.repeat(3-e)}</h2><p>${pontos} pontos · ${S.livres.length} de 52 animais na floresta</p>`)
  +(fase<3?`<button class="bt" data-f="${fase+1}">Próxima fase ▶</button>`:'')+`<button class="bt" data-f="${fase}">Jogar de novo</button><button class="bt" data-mata>🌳 Ver a floresta</button><button class="bt" data-ir="t1">Fases</button>`;ir('t3')}
-/* ---------- floresta: quatro habitats lado a lado, arrastar, zoom e animais andando ---------- */
-const W=4640,H=2520,vivos=[];let cx=0,cy=0,esc=1,zoom=1,anim=0,arr=null;
-const REG=[[0,0],[2240,0],[0,1180],[2240,1180]];
-/* largura de cada animal no cenário, em proporção ao tamanho real (suavizada para os pequenos aparecerem) */
-const TAM={onca:270,tatupeba:140,tamandua:280,capivara:230,guara:250,tatubola:120,ema:290,sagui:105,asabranca:95,veado:240,teiu:190,jacare:330,tuiuiu:250,preguica:170,caninde:140,tucano:125,anta:310,aranha:210,sucuri:370,jabuti:140,ariranha:230,harpia:190,queixada:200,sucuarana:270,uacari:160,jacamim:140,leao:340,elefante:580,girafa:590,zebra:350,rinoceronte:440,hipopotamo:420,gorila:280,chimpanze:220,avestruz:360,guepardo:290,hiena:250,suricato:110,crocodilo:440,panda:270,tigre:360,orangotango:250,pavao:210,camelo:420,canguru:280,coala:140,ornitorrinco:115,komodo:310,urso:400,pinguim:180,lobo:260,raposa:180};
-/* três fileiras em profundidade; a ordem espalha grandes e pequenos */
-const POS=[[.10,.52],[.35,.50],[.62,.53],[.86,.50],[.17,.70],[.34,.74],[.50,.69],[.69,.73],[.87,.70],[.12,.92],[.37,.94],[.63,.91],[.86,.94]];
-function lugar(i){const [x,y]=REG[i/13|0],[px,py]=POS[(i%13)*5%13];return [x+px*2400,y+py*1340]}
-const minimo=()=>Math.max(innerWidth/W,innerHeight/H);
-function limita(){esc=Math.min(1.4,Math.max(minimo(),Math.max(innerWidth/1900,innerHeight/1700)*zoom));cx=Math.min(0,Math.max(innerWidth-W*esc,cx));cy=Math.min(0,Math.max(innerHeight-H*esc,cy));$('mundo').style.transform=`translate(${cx}px,${cy}px) scale(${esc})`}
-function centra(x,y){limita();cx=innerWidth/2-x*esc;cy=innerHeight/2-y*esc;limita()}
-function aproxima(f){const x=(innerWidth/2-cx)/esc,y=(innerHeight/2-cy)/esc;zoom=Math.min(2,Math.max(.4,zoom*f));centra(x,y)}
-function abrirMata(foco){$('mundo').innerHTML='';vivos.length=0;
- ANIMAIS.forEach((a,i)=>{if(!S.livres.includes(a.id))return;const [x,y]=lugar(i),fundo_=((i%13)*5%13),p=POS[fundo_][1],w=TAM[a.id]*(.45+.65*p),h=w*.75;
-  const b=document.createElement('button');b.className='bicho';b.innerHTML=`<i></i><span>${a.n}</span>`;b.setAttribute('aria-label',a.n);
-  Object.assign(b.style,{width:w+'px',height:h+'px',margin:`${-h*.96}px 0 0 ${-w/2}px`,zIndex:Math.round(y)});
-  const v={a,b,i:b.firstChild,x,y,x0:x,dir:Math.random()<.5?-1:1,vel:w*(.08+Math.random()*.08),gesto:0,prox:2000+Math.random()*6000,f:0};
-  b.onclick=()=>{if(arr&&arr.mexeu)return;v.gesto=1800;voz(a.id);const d=$('ficha');d.querySelector('h2').textContent=a.n;const p=d.querySelectorAll('p');p[0].textContent='Origem: '+a.o;p[1].textContent=a.c;d.showModal()};
-  $('mundo').appendChild(b);vivos.push(v)});
+/* ---------- floresta: passeio lateral por 8 habitats, cada animal no seu ambiente ---------- */
+const HAB=[
+ ['Caatinga e Cerrado','none',['ema','guara','veado','tamandua','sucuarana','teiu','tatupeba','tatubola','sagui','asabranca']],
+ ['Pantanal','none',['onca','jacare','capivara','tuiuiu','ariranha','sucuri']],
+ ['Amazônia','brightness(.93) saturate(.95)',['anta','queixada','aranha','preguica','harpia','uacari','jabuti','jacamim','caninde','tucano']],
+ ['Savana africana','sepia(.08)',['elefante','girafa','rinoceronte','zebra','leao','avestruz','guepardo','hiena','suricato']],
+ ['Rios e matas da África','brightness(.95)',['hipopotamo','crocodilo','gorila','chimpanze']],
+ ['Ásia','none',['camelo','tigre','panda','komodo','orangotango','pavao']],
+ ['Austrália','sepia(.08) brightness(1.03)',['canguru','coala','ornitorrinco']],
+ ['Regiões polares','brightness(1.08) saturate(.85)',['urso','lobo','pinguim','raposa']]];
+/* largura de cada animal, em proporção ao tamanho real (suavizada para os pequenos aparecerem) */
+const TAM={onca:260,tatupeba:130,tamandua:270,capivara:220,guara:240,tatubola:115,ema:260,sagui:110,asabranca:105,veado:230,teiu:180,jacare:340,tuiuiu:230,preguica:160,caninde:135,tucano:120,anta:300,aranha:200,sucuri:340,jabuti:135,ariranha:220,harpia:185,queixada:190,sucuarana:260,uacari:165,jacamim:140,leao:310,elefante:500,girafa:520,zebra:310,rinoceronte:400,hipopotamo:390,gorila:260,chimpanze:205,avestruz:310,guepardo:270,hiena:230,suricato:110,crocodilo:420,panda:250,tigre:330,orangotango:230,pavao:200,camelo:380,canguru:270,coala:135,ornitorrinco:125,komodo:290,urso:360,pinguim:165,lobo:240,raposa:170};
+const HL=[2333,2333,2333,2333,2333,2333,2333,2333],EMENDA=220,ALT=1000,INICIO=HL.map((w,i)=>HL.slice(0,i).reduce((s,v)=>s+v-EMENDA,0)),LARG=INICIO[7]+HL[7];
+const vivos=[];let cx=0,cy=0,esc=1,anim=0,arr=null,vel=0;
+/* lugar fixo de cada animal: os grandes na fila de trás, os pequenos na da frente, intercalados */
+Object.keys(TAM).forEach(k=>TAM[k]=Math.round(TAM[k]*(TAM[k]<200?1.4:1.22)));
+const LUGAR={};HAB.forEach(([,,ids],h)=>{const o=[...ids].sort((a,b)=>TAM[b]-TAM[a]),n=o.length,meio=Math.ceil(n/2),usa=HL[h]-EMENDA-120;
+ o.forEach((id,k)=>{const tras=k<meio,vaga=tras?2*k:2*(k-meio)+1;LUGAR[id]={h,x:INICIO[h]+EMENDA+60+usa*(vaga+.5)/n,y:tras?775:895,s:tras?.86:1}})});
+function limita(){esc=Math.min(innerHeight/ALT,innerWidth/600);cx=Math.min(0,Math.max(innerWidth-LARG*esc,cx));cy=(innerHeight-ALT*esc)/2;$('mundo').style.transform=`translate(${cx}px,${cy}px) scale(${esc})`;
+ const meio=(innerWidth/2-cx)/esc;let at=0;INICIO.forEach((x,i)=>{if(meio>=x+EMENDA/2)at=i});
+ document.querySelectorAll('#habitats [data-h]').forEach(b=>{const on=+b.dataset.h===at;if(on&&!b.classList.contains('on'))b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.clientWidth/2+b.offsetWidth/2;b.classList.toggle('on',on)})}
+function centra(x){esc=Math.min(innerHeight/ALT,innerWidth/600);cx=innerWidth/2-x*esc;vel=0;limita()}
+const meioHab=h=>INICIO[h]+(HL[h]+EMENDA)/2;
+function abrirMata(foco){const mundo=$('mundo');mundo.innerHTML='';vivos.length=0;mundo.style.width=LARG+'px';
+ HAB.forEach(([nome,filtro,ids],h)=>{const f=document.createElement('div');f.className='fundo'+(h?' emenda':'');f.style.cssText=`left:${INICIO[h]}px;width:${HL[h]}px;background-image:url(img/hab/h${h}.webp)`;mundo.appendChild(f);
+  const p=document.createElement('div');p.className='placa';p.textContent=`${nome} · ${ids.filter(i=>S.livres.includes(i)).length} de ${ids.length}`;p.style.left=meioHab(h)+'px';mundo.appendChild(p)});
+ const alvo=foco||S.livres.at(-1);
+ ANIMAIS.forEach(a=>{if(!S.livres.includes(a.id))return;const l=LUGAR[a.id],w=TAM[a.id]*l.s,alt=w*.75;
+  const b=document.createElement('button');b.className='bicho'+(a.id===foco?' novo':'');b.innerHTML=`<i></i><span>${a.n}</span>`;b.setAttribute('aria-label',a.n);
+  Object.assign(b.style,{width:w+'px',height:alt+'px',margin:`${-alt*.967}px 0 0 ${-w/2}px`,left:l.x+'px',top:l.y+'px',zIndex:l.y});
+  const v={a,b,i:b.querySelector('i'),x:l.x,x0:l.x,w,dir:Math.random()<.5?-1:1,e:'parado',t:500+Math.random()*4000,f:0,k:-1};
+  v.i.style.filter=HAB[l.h][1];
+  b.onclick=()=>{if(arr&&arr.mexeu)return;v.e='gesto';v.t=1800;voz(a.id);const d=$('ficha');d.querySelector('h2').textContent=a.n;const p=d.querySelectorAll('p');p[0].textContent='Origem: '+a.o;p[1].textContent=a.c;d.showModal()};
+  mundo.appendChild(b);vivos.push(v)});
  $('cont').textContent=`${vivos.length} de 52 livres`;$('mata').classList.add('on');fundo();
- const i=foco?ANIMAIS.findIndex(a=>a.id===foco):S.livres.length?ANIMAIS.findIndex(a=>a.id===S.livres.at(-1)):0,[x,y]=lugar(i);
- zoom=1;centra(x,y-150);
+ centra(alvo?LUGAR[alvo].x:meioHab(0));
  cancelAnimationFrame(anim);let t0=performance.now();
- (function passo(t){const dt=Math.max(0,Math.min(60,t-t0));t0=t;vivos.forEach(v=>{v.prox-=dt;if(v.prox<0){v.gesto=1600;v.prox=5000+Math.random()*8000}
-   let k=3;if(v.gesto>0)v.gesto-=dt;else{v.x+=v.dir*v.vel*dt/1000;if(Math.abs(v.x-v.x0)>130){v.dir=Math.sign(v.x0-v.x)}v.f+=dt;k=(v.f/230|0)%3}
-   quadro(v.i,v.a.id,k);v.b.style.left=v.x+'px';v.b.style.top=v.y+'px';v.i.style.transform=`scaleX(${v.dir})`});anim=requestAnimationFrame(passo)})(t0)}
+ (function passo(t){const dt=Math.max(0,Math.min(60,t-t0));t0=t;
+   if(vel&&(!arr||!arr.on)){cx+=vel*dt;vel*=Math.pow(.995,dt);if(Math.abs(vel)<.02)vel=0;limita()}
+   vivos.forEach(v=>{v.t-=dt;if(v.t<0){if(v.e==='parado'){if(Math.random()<.6){v.e='anda';v.t=1500+Math.random()*2500;v.dir=Math.abs(v.x-v.x0)>50?Math.sign(v.x0-v.x):(Math.random()<.5?-1:1)}else{v.e='gesto';v.t=1600}}else{v.e='parado';v.t=2000+Math.random()*5000}}
+    let k=0,sy=1;if(v.e==='anda'){v.x+=v.dir*v.w*.17*dt/1000;if(Math.abs(v.x-v.x0)>70){v.x=v.x0+70*v.dir;v.e='parado';v.t=1500}v.f+=dt;k=(v.f/210|0)%3;v.b.style.left=v.x+'px'}
+    else if(v.e==='gesto')k=3;else sy=1+.012*Math.sin(t/520+v.x0);
+    if(k!==v.k){v.k=k;quadro(v.i,v.a.id,k)}v.i.style.transform=`scale(${v.dir},${sy})`});
+   anim=requestAnimationFrame(passo)})(t0)}
 const M=$('mata');
-M.addEventListener('pointerdown',e=>{if(e.target.closest('#topo,#habitats'))return;arr={x:e.clientX-cx,y:e.clientY-cy,sx:e.clientX,sy:e.clientY,on:true,mexeu:false};M.classList.add('pegando')});
+M.addEventListener('pointerdown',e=>{if(e.target.closest('#topo,#habitats'))return;vel=0;arr={x:e.clientX-cx,sx:e.clientX,sy:e.clientY,ux:e.clientX,ut:e.timeStamp,on:true,mexeu:false};M.classList.add('pegando')});
 M.addEventListener('dragstart',e=>e.preventDefault());
-addEventListener('pointermove',e=>{if(!arr||!arr.on)return;if(Math.hypot(e.clientX-arr.sx,e.clientY-arr.sy)>8)arr.mexeu=true;cx=e.clientX-arr.x;cy=e.clientY-arr.y;limita()});
-['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{if(arr)arr.on=false;M.classList.remove('pegando')}));
-M.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey){aproxima(e.deltaY>0?.92:1.08);return}cx-=e.shiftKey?e.deltaY:e.deltaX;cy-=e.shiftKey?0:e.deltaY;limita()},{passive:false});
-addEventListener('keydown',e=>{if(!M.classList.contains('on'))return;const d={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();cx+=d[0]*90;cy+=d[1]*90;limita()}});
-$('habitats').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){aproxima(+b.dataset.z);return}const [x,y]=REG[+b.dataset.h];centra(x+1200,y+900)};
+addEventListener('pointermove',e=>{if(!arr||!arr.on)return;if(Math.hypot(e.clientX-arr.sx,e.clientY-arr.sy)>8)arr.mexeu=true;cx=e.clientX-arr.x;const d=e.timeStamp-arr.ut;if(d>0)vel=(e.clientX-arr.ux)/d;arr.ux=e.clientX;arr.ut=e.timeStamp;limita()});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(arr&&arr.on){arr.on=false;if(!arr.mexeu||e.timeStamp-arr.ut>80)vel=0;vel=Math.max(-3,Math.min(3,vel))}M.classList.remove('pegando')}));
+M.addEventListener('wheel',e=>{e.preventDefault();vel=0;cx-=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;limita()},{passive:false});
+addEventListener('keydown',e=>{if(!M.classList.contains('on'))return;const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){e.preventDefault();vel=0;cx+=d*140;limita()}});
+$('habitats').innerHTML=HAB.map((x,i)=>`<button data-h="${i}">${x[0]}</button>`).join('');
+$('habitats').onclick=e=>{const b=e.target.closest('button');if(b)centra(meioHab(+b.dataset.h))};
 addEventListener('resize',()=>{if(M.classList.contains('on'))limita()});
 $('sair').onclick=()=>{M.classList.remove('on');cancelAnimationFrame(anim);fundo();placar()};
 $('ficha').querySelector('button').onclick=()=>$('ficha').close();

@@ -27,12 +27,18 @@ input{font:inherit;padding:11px;border-radius:10px;border:0;width:min(90%,320px)
 .f i{width:100%;height:40%;background:center/contain no-repeat}
 .carta.ok .f{box-shadow:0 0 16px #7cff8f;border-color:#1f8a3a}
 #aviso{position:fixed;left:50%;bottom:8px;pointer-events:none;transform:translateX(-50%);background:#08190cf2;border:2px solid #ffd76a;border-radius:16px;padding:10px 16px;width:min(94vw,520px);display:none;z-index:9}
-#mata{position:fixed;inset:0;display:none;background:#0f2a16;z-index:20;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#mata.on{display:block}#mata.pegando{cursor:grabbing}
-#mundo{position:absolute;left:0;top:0;width:4640px;height:2520px;background:url(img/floresta.webp) 0 0/100% 100%;transform-origin:0 0;will-change:transform}
+#mata{position:fixed;inset:0;display:none;background:#0c1a10;z-index:20;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#mata.on{display:block}#mata.pegando{cursor:grabbing}
+#mundo{position:absolute;left:0;top:0;height:1000px;transform-origin:0 0;will-change:transform}
+.fundo{position:absolute;top:0;height:1000px;background-size:100% 100%}
+.fundo.emenda{-webkit-mask-image:linear-gradient(90deg,transparent,#000 220px);mask-image:linear-gradient(90deg,transparent,#000 220px)}
+.placa{position:absolute;top:95px;transform:translateX(-50%);z-index:5;font:800 34px/1 system-ui;color:#fff;background:#0b170ecc;border:3px solid #ffd76a;border-radius:40px;padding:14px 30px;white-space:nowrap}
 .bicho{position:absolute;cursor:pointer;background:none;color:#fff}
-.bicho i{display:block;width:100%;height:100%;background-repeat:no-repeat;filter:drop-shadow(0 8px 5px #0007)}
-.bicho span{position:absolute;left:50%;top:97%;transform:translateX(-50%);font-size:20px;background:#000a;padding:1px 10px;border-radius:12px;white-space:nowrap}
-#habitats{position:absolute;bottom:8px;left:8px;right:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;z-index:3000}#habitats button{background:#08190ce6;color:#fff;padding:9px 12px;font-weight:700}
+.bicho::before{content:'';position:absolute;left:12%;right:12%;bottom:-2%;height:13%;border-radius:50%;background:radial-gradient(closest-side,#000a,#0006 55%,transparent)}
+.bicho i{position:relative;display:block;width:100%;height:100%;background-repeat:no-repeat;transform-origin:50% 97%}
+.bicho span{position:absolute;left:50%;top:99%;transform:translateX(-50%);font-size:24px;font-weight:700;background:#000c;padding:2px 14px;border-radius:14px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.bicho:hover span,.bicho:focus-visible span,.bicho.novo span{opacity:1}
+#habitats{position:absolute;bottom:6px;left:6px;right:6px;display:flex;gap:6px;overflow-x:auto;z-index:3000;scrollbar-width:none}#habitats button{flex:0 0 auto;background:#08190cd9;color:#fff;padding:8px 12px;font-weight:700;font-size:14px}#habitats button:first-child{margin-left:auto}#habitats button:last-child{margin-right:auto}#habitats button.on{background:#ffd76a;color:#3a2500}
+#mata.on~#btBaixarApp{display:none!important}
 #topo{z-index:3000}
 #topo{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}#topo>*{pointer-events:auto;background:#08190ce6;color:#fff;padding:9px 13px;border-radius:12px}
 dialog{margin:auto;border:3px solid #ffd76a;border-radius:18px;background:#fff8e4;color:#2d1d00;padding:18px;width:min(92vw,380px);text-align:center}dialog::backdrop{background:#000a}
@@ -52,11 +58,11 @@ dialog{margin:auto;border:3px solid #ffd76a;border-radius:18px;background:#fff8e
 <section class="tela" id="t2"><div id="barra"><button data-ir="t1">← Fases</button><span id="placar"></span><button id="coringa"></button><button id="verm2">🌳 Floresta</button><button data-cfg aria-label="Configurações">⚙️</button></div><p id="hab"></p><div id="mesa"></div></section>
 <section class="tela" id="t3"><div id="fim"></div></section>
 <div id="aviso" role="status"></div>
-<div id="mata"><div id="mundo"></div><div id="topo"><button id="sair">← Voltar ao jogo</button><span id="cont"></span><button data-cfg aria-label="Configurações">⚙️</button></div><div id="habitats"><button data-h="0">Brasil</button><button data-h="1">Amazônia</button><button data-h="2">África</button><button data-h="3">Ásia e Polo</button><button data-z="1.25" aria-label="Aproximar">＋</button><button data-z="0.8" aria-label="Afastar">－</button></div></div>
+<div id="mata"><div id="mundo"></div><div id="topo"><button id="sair">← Voltar ao jogo</button><span id="cont"></span><button data-cfg aria-label="Configurações">⚙️</button></div><div id="habitats"></div></div>
 <dialog id="cfg"><h2>Configurações</h2>
 <label><input type="checkbox" id="cMus"> Música</label><label>Volume da música<input type="range" id="vMus" min="0" max="100"></label>
 <label><input type="checkbox" id="cFx"> Efeitos e sons dos animais</label><label>Volume dos efeitos<input type="range" id="vFx" min="0" max="100"></label>
 <div class="ops"><button data-op="voltar">▶ Voltar</button><button data-op="floresta">🌳 Ver floresta</button><button data-op="fases">🗂 Fases</button><button data-op="repetir">↻ Recomeçar fase</button><button data-op="inicio">🏠 Início</button><button data-op="tela">⛶ Tela cheia</button><button data-op="sair">🚪 Sair para o Pátio</button></div></dialog>
 <dialog id="ficha"><h2></h2><p></p><p></p><button class="bt">Fechar</button></dialog>
-<script src="animais.js?v=3"></script><script src="questoes.js?v=3"></script><script src="folhas.js?v=3"></script><script src="jogo.js?v=3"></script>
+<script src="animais.js?v=6"></script><script src="questoes.js?v=6"></script><script src="folhas.js?v=6"></script><script src="jogo.js?v=6"></script>
 </body></html>
