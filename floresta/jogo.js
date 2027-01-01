@@ -3,19 +3,17 @@ let S={nome:'',mudo:false,livres:[],mus:true,fx:true,volM:70,volF:90,fases:{2:[]
 try{Object.assign(S,JSON.parse(localStorage.getItem('floresta')||'{}'))}catch{}
 if(S.mudo){S.mus=S.fx=false;delete S.mudo}
 const salvar=()=>{try{localStorage.setItem('floresta',JSON.stringify(S))}catch{}};
-/* Duas músicas de fundo (cartas e floresta): cada uma continua de onde parou, mesmo entre fases e visitas. */
-function trilha(arq,chave,vol){const a=new Audio('som/'+arq+'.mp3');a.loop=true;a.volume=vol;a.preload='auto';let pronto=false;
- a.addEventListener('loadedmetadata',()=>{const t=+S[chave]||0;if(t<a.duration-1)a.currentTime=t;pronto=true},{once:true});
- a.addEventListener('timeupdate',()=>{if(pronto&&Math.abs(a.currentTime-(S[chave]||0))>2){S[chave]=a.currentTime;salvar()}});return a}
-const musica=trilha('musica-fundo','tCartas',.3),musicaMata=trilha('musica-floresta','tMata',.4);
-let jogando=false;
-function fundo(){const m=$('mata').classList.contains('on'),quer=!S.mus||document.hidden?null:m?musicaMata:jogando?musica:null;
- musica.volume=.45*S.volM/100;musicaMata.volume=.6*S.volM/100;[musica,musicaMata].forEach(a=>{if(a!==quer)a.pause()});if(quer&&quer.paused)quer.play().catch(()=>{})}
+/* Uma só música: continua de onde parou, nas cartas, na floresta e mesmo depois de fechar o jogo. */
+const musica=new Audio('som/musica.mp3');musica.loop=true;musica.preload='auto';let pronto=false,comecou=false;
+musica.addEventListener('loadedmetadata',()=>{const t=+S.tMus||0;if(t<musica.duration-1)musica.currentTime=t;pronto=true},{once:true});
+musica.addEventListener('timeupdate',()=>{if(pronto&&Math.abs(musica.currentTime-(S.tMus||0))>2){S.tMus=musica.currentTime;salvar()}});
+function fundo(){musica.volume=.5*S.volM/100;if(!S.mus||document.hidden||!comecou)musica.pause();else if(musica.paused)musica.play().catch(()=>{})}
+document.addEventListener('click',()=>{comecou=true;fundo()},true);
 document.addEventListener('visibilitychange',fundo);
 function toca(n,v=.8){if(!S.fx)return;const a=new Audio('som/'+n+'.mp3');a.volume=v*S.volF/100;a.play().catch(()=>{})}
 /* Som de cada animal: basta colocar som/bichos/<id>.mp3 */
 const voz=id=>toca('bichos/'+id,1);
-function ir(t){document.querySelectorAll('.tela').forEach(e=>e.classList.toggle('on',e.id===t));$('aviso').style.display='none';if(t==='t0')jogando=false;fundo();if(t==='t1')mapa();scrollTo(0,0)}
+function ir(t){document.querySelectorAll('.tela').forEach(e=>e.classList.toggle('on',e.id===t));$('aviso').style.display='none';if(t==='t1')mapa();scrollTo(0,0)}
 function quadro(el,id,k){const [f,l]=FOLHA[id];el.style.backgroundImage=`url(img/f${f}.webp)`;el.style.backgroundSize='400% 400%';el.style.backgroundPosition=`${k*100/3}% ${l*100/3}%`}
 let ano=2,fase=0,aberta=[],faltam=0,erros=0,seguidos=0,pontos=0,trava=false;
 const PARES=[6,7,6,7],INI=[0,12,26,38];
@@ -28,7 +26,7 @@ function jogar(i){fase=i;aberta=[];erros=seguidos=pontos=0;trava=false;faltam=PA
   b.innerHTML=`<span class="in"><span class="c"></span><span class="f"><small>${c.t}</small><b>${c.x}</b><i></i><small>${c.a.n}</small></span></span>`;
   quadro(b.querySelector('i'),c.a.id,0);const im=b.querySelector('i');im.style.aspectRatio='4/3';im.style.height='auto';im.style.width='74%';
   b.onclick=()=>virar(b,c);$('mesa').appendChild(b)});
- $('hab').textContent=Q[ano][i].h;placar();ir('t2');arruma();jogando=true;fundo();toca('abrir')}
+ $('hab').textContent=Q[ano][i].h;placar();ir('t2');arruma();comecou=true;fundo();toca('abrir')}
 /* duas fileiras na tela deitada; em pé, o arranjo com as maiores cartas sem precisar rolar */
 function arruma(){const m=$('mesa'),n=m.children.length;if(!n||!$('t2').classList.contains('on'))return;
  const g=8,L=document.documentElement.clientWidth-16,A=innerHeight-m.getBoundingClientRect().top-scrollY-g;
@@ -69,7 +67,7 @@ const HAB=[
  ['Regiões polares','brightness(1.08) saturate(.85)',['urso','lobo','pinguim','raposa']]];
 /* largura de cada animal, em proporção ao tamanho real (suavizada para os pequenos aparecerem) */
 const TAM={onca:260,tatupeba:130,tamandua:270,capivara:220,guara:240,tatubola:115,ema:260,sagui:110,asabranca:105,veado:230,teiu:180,jacare:340,tuiuiu:230,preguica:160,caninde:135,tucano:120,anta:300,aranha:200,sucuri:340,jabuti:135,ariranha:220,harpia:185,queixada:190,sucuarana:260,uacari:165,jacamim:140,leao:310,elefante:500,girafa:520,zebra:310,rinoceronte:400,hipopotamo:390,gorila:260,chimpanze:205,avestruz:310,guepardo:270,hiena:230,suricato:110,crocodilo:420,panda:250,tigre:330,orangotango:230,pavao:200,camelo:380,canguru:270,coala:135,ornitorrinco:125,komodo:290,urso:360,pinguim:165,lobo:240,raposa:170};
-const HL=[2333,2333,2333,2333,2333,2333,2333,2333],EMENDA=220,ALT=1000,INICIO=HL.map((w,i)=>HL.slice(0,i).reduce((s,v)=>s+v-EMENDA,0)),LARG=INICIO[7]+HL[7];
+const HL=[2333,2333,2333,2333,2333,2333,2333,2333],EMENDA=380,ALT=1000,INICIO=HL.map((w,i)=>HL.slice(0,i).reduce((s,v)=>s+v-EMENDA,0)),LARG=INICIO[7]+HL[7];
 const vivos=[];let cx=0,cy=0,esc=1,anim=0,arr=null,vel=0;
 /* lugar fixo de cada animal: os grandes na fila de trás, os pequenos na da frente, intercalados */
 Object.keys(TAM).forEach(k=>TAM[k]=Math.round(TAM[k]*(TAM[k]<200?1.4:1.22)));
@@ -84,12 +82,15 @@ function abrirMata(foco){const mundo=$('mundo');mundo.innerHTML='';vivos.length=
  HAB.forEach(([nome,filtro,ids],h)=>{const f=document.createElement('div');f.className='fundo'+(h?' emenda':'');f.style.cssText=`left:${INICIO[h]}px;width:${HL[h]}px;background-image:url(img/hab/h${h}.webp)`;mundo.appendChild(f);
   const p=document.createElement('div');p.className='placa';p.textContent=`${nome} · ${ids.filter(i=>S.livres.includes(i)).length} de ${ids.length}`;p.style.left=meioHab(h)+'px';mundo.appendChild(p)});
  const alvo=foco||S.livres.at(-1);
- ANIMAIS.forEach(a=>{if(!S.livres.includes(a.id))return;const l=LUGAR[a.id],w=TAM[a.id]*l.s,alt=w*.75;
+ ANIMAIS.forEach(a=>{const l=LUGAR[a.id],w=TAM[a.id]*l.s,alt=w*.75;
+  if(!S.livres.includes(a.id)){const q=document.createElement('button');q.className='oculto';q.setAttribute('aria-label','Animal ainda preso');q.innerHTML='<i></i><b>?</b>';
+   Object.assign(q.style,{width:w+'px',height:alt+'px',margin:`${-alt*.967}px 0 0 ${-w/2}px`,left:l.x+'px',top:l.y+'px',zIndex:l.y});quadro(q.firstChild,a.id,0);
+   q.onclick=()=>{if(arr&&arr.mexeu)return;avisar('🔒 Este animal ainda está escondido. Acerte os pares nas cartas ou use um coringa.')};mundo.appendChild(q);return}
   const b=document.createElement('button');b.className='bicho'+(a.id===foco?' novo':'');b.innerHTML=`<i></i><span>${a.n}</span>`;b.setAttribute('aria-label',a.n);
   Object.assign(b.style,{width:w+'px',height:alt+'px',margin:`${-alt*.967}px 0 0 ${-w/2}px`,left:l.x+'px',top:l.y+'px',zIndex:l.y});
   const v={a,b,i:b.querySelector('i'),x:l.x,x0:l.x,w,dir:Math.random()<.5?-1:1,e:'parado',t:500+Math.random()*4000,f:0,k:-1};
   v.i.style.filter=HAB[l.h][1];
-  b.onclick=()=>{if(arr&&arr.mexeu)return;v.e='gesto';v.t=1800;voz(a.id);const d=$('ficha');d.querySelector('h2').textContent=a.n;const p=d.querySelectorAll('p');p[0].textContent='Origem: '+a.o;p[1].textContent=a.c;d.showModal()};
+  b.onclick=()=>{if(arr&&arr.mexeu)return;v.e='gesto';v.t=1800;ficha(a.id)};
   mundo.appendChild(b);vivos.push(v)});
  $('cont').textContent=`${vivos.length} de 52 livres`;$('mata').classList.add('on');fundo();
  centra(alvo?LUGAR[alvo].x:meioHab(0));
@@ -107,12 +108,21 @@ M.addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('pointermove',e=>{if(!arr||!arr.on)return;if(Math.hypot(e.clientX-arr.sx,e.clientY-arr.sy)>8)arr.mexeu=true;cx=e.clientX-arr.x;const d=e.timeStamp-arr.ut;if(d>0)vel=(e.clientX-arr.ux)/d;arr.ux=e.clientX;arr.ut=e.timeStamp;limita()});
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(arr&&arr.on){arr.on=false;if(!arr.mexeu||e.timeStamp-arr.ut>80)vel=0;vel=Math.max(-3,Math.min(3,vel))}M.classList.remove('pegando')}));
 M.addEventListener('wheel',e=>{e.preventDefault();vel=0;cx-=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;limita()},{passive:false});
-addEventListener('keydown',e=>{if(!M.classList.contains('on'))return;const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){e.preventDefault();vel=0;cx+=d*140;limita()}});
+addEventListener('keydown',e=>{if(!M.classList.contains('on')||$('ficha').open)return;const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){e.preventDefault();vel=0;cx+=d*140;limita()}});
 $('habitats').innerHTML=HAB.map((x,i)=>`<button data-h="${i}">${x[0]}</button>`).join('');
 $('habitats').onclick=e=>{const b=e.target.closest('button');if(b)centra(meioHab(+b.dataset.h))};
 addEventListener('resize',()=>{if(M.classList.contains('on'))limita()});
 $('sair').onclick=()=>{M.classList.remove('on');cancelAnimationFrame(anim);fundo();placar()};
-$('ficha').querySelector('button').onclick=()=>$('ficha').close();
+/* ficha completa, com o animal se mexendo e setas para passear pelos que já estão livres */
+let fId='',fT=0;
+function ficha(id){const a=ANIMAIS.find(x=>x.id===id),d=$('ficha');fId=id;voz(id);
+ $('fNome').textContent=a.n;$('fSci').textContent=a.s;$('fOnde').textContent=HAB[LUGAR[id].h][0]+' · '+a.g;$('fDest').textContent=a.c;$('fMais').textContent=a.x;
+ $('fDados').innerHTML=[['🌍 Origem',a.o],['🍽️ Alimentação',a.d],['📏 Tamanho e peso',a.t],['⏳ Tempo de vida',a.v],['🛡️ Situação na natureza',a.e]].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+ const s=$('fBicho');let n=0;clearInterval(fT);quadro(s,id,0);fT=setInterval(()=>quadro(s,id,++n%12<9?n%3:3),220);
+ if(!d.open)d.showModal();d.scrollTop=0}
+function outro(p){const l=HAB.flatMap(x=>x[2]).filter(i=>S.livres.includes(i));const id=l[(l.indexOf(fId)+p+l.length)%l.length];ficha(id);if(M.classList.contains('on'))centra(LUGAR[id].x)}
+$('fAnt').onclick=()=>outro(-1);$('fProx').onclick=()=>outro(1);$('fFechar').onclick=()=>$('ficha').close();
+$('ficha').addEventListener('close',()=>clearInterval(fT));
 $('verm').onclick=$('verm2').onclick=()=>abrirMata();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ano){ano=+b.dataset.ano;S.nome=$('nome').value.trim();salvar();ir('t1')}

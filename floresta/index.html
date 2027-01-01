@@ -30,7 +30,7 @@ input{font:inherit;padding:11px;border-radius:10px;border:0;width:min(90%,320px)
 #mata{position:fixed;inset:0;display:none;background:#0c1a10;z-index:20;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#mata.on{display:block}#mata.pegando{cursor:grabbing}
 #mundo{position:absolute;left:0;top:0;height:1000px;transform-origin:0 0;will-change:transform}
 .fundo{position:absolute;top:0;height:1000px;background-size:100% 100%}
-.fundo.emenda{-webkit-mask-image:linear-gradient(90deg,transparent,#000 220px);mask-image:linear-gradient(90deg,transparent,#000 220px)}
+.fundo.emenda{-webkit-mask-image:linear-gradient(90deg,transparent,#000 380px);mask-image:linear-gradient(90deg,transparent,#000 380px)}
 .placa{position:absolute;top:95px;transform:translateX(-50%);z-index:5;font:800 34px/1 system-ui;color:#fff;background:#0b170ecc;border:3px solid #ffd76a;border-radius:40px;padding:14px 30px;white-space:nowrap}
 .bicho{position:absolute;cursor:pointer;background:none;color:#fff}
 .bicho::before{content:'';position:absolute;left:12%;right:12%;bottom:-2%;height:13%;border-radius:50%;background:radial-gradient(closest-side,#000a,#0006 55%,transparent)}
@@ -38,6 +38,14 @@ input{font:inherit;padding:11px;border-radius:10px;border:0;width:min(90%,320px)
 .bicho span{position:absolute;left:50%;top:99%;transform:translateX(-50%);font-size:24px;font-weight:700;background:#000c;padding:2px 14px;border-radius:14px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
 .bicho:hover span,.bicho:focus-visible span,.bicho.novo span{opacity:1}
 #habitats{position:absolute;bottom:6px;left:6px;right:6px;display:flex;gap:6px;overflow-x:auto;z-index:3000;scrollbar-width:none}#habitats button{flex:0 0 auto;background:#08190cd9;color:#fff;padding:8px 12px;font-weight:700;font-size:14px}#habitats button:first-child{margin-left:auto}#habitats button:last-child{margin-right:auto}#habitats button.on{background:#ffd76a;color:#3a2500}
+#ficha{width:min(94vw,520px);max-height:92dvh;overflow-y:auto}#fBicho{display:block;width:200px;height:150px;margin:-8px auto 0;background-repeat:no-repeat}
+#ficha h2{margin:2px 0}#fDest{font-weight:700;margin:8px 0}#fDados{text-align:left;font-size:15px}#fDados dt{font-weight:800;color:#8a5e06;margin-top:6px}
+.sabia{text-align:left;background:#f6e3ac;border-radius:12px;padding:10px;margin:10px 0;font-size:15px}
+.nav{display:flex;gap:6px;justify-content:space-between;position:sticky;bottom:-18px;background:#fff8e4;padding:8px 0}.nav button{flex:1;background:linear-gradient(#ffe08a,#d99a1b);color:#3a2500;font-weight:800;padding:10px 4px}
+.oculto{position:absolute;background:none;cursor:pointer}.oculto i{display:block;width:100%;height:100%;background-repeat:no-repeat;filter:brightness(0);opacity:.3}
+.oculto b{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font:800 40px system-ui;color:#ffd76a;text-shadow:0 2px 6px #000}
+#aviso{z-index:3500}
+@media(min-width:760px){#ficha{width:720px}#fDados{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}#fDados dt{margin:0}#fBicho{width:168px;height:126px}.sabia{margin:8px 0 4px}}
 #mata.on~#btBaixarApp{display:none!important}
 #topo{z-index:3000}
 #topo{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}#topo>*{pointer-events:auto;background:#08190ce6;color:#fff;padding:9px 13px;border-radius:12px}
@@ -63,6 +71,7 @@ dialog{margin:auto;border:3px solid #ffd76a;border-radius:18px;background:#fff8e
 <label><input type="checkbox" id="cMus"> Música</label><label>Volume da música<input type="range" id="vMus" min="0" max="100"></label>
 <label><input type="checkbox" id="cFx"> Efeitos e sons dos animais</label><label>Volume dos efeitos<input type="range" id="vFx" min="0" max="100"></label>
 <div class="ops"><button data-op="voltar">▶ Voltar</button><button data-op="floresta">🌳 Ver floresta</button><button data-op="fases">🗂 Fases</button><button data-op="repetir">↻ Recomeçar fase</button><button data-op="inicio">🏠 Início</button><button data-op="tela">⛶ Tela cheia</button><button data-op="sair">🚪 Sair para o Pátio</button></div></dialog>
-<dialog id="ficha"><h2></h2><p></p><p></p><button class="bt">Fechar</button></dialog>
-<script src="animais.js?v=6"></script><script src="questoes.js?v=6"></script><script src="folhas.js?v=6"></script><script src="jogo.js?v=6"></script>
+<dialog id="ficha"><i id="fBicho"></i><h2 id="fNome"></h2><p><em id="fSci"></em><br><b id="fOnde"></b></p><p id="fDest"></p><dl id="fDados"></dl><p class="sabia"><b>Você sabia?</b> <span id="fMais"></span></p>
+<div class="nav"><button id="fAnt" aria-label="Animal anterior">‹ Anterior</button><button id="fFechar">Fechar</button><button id="fProx" aria-label="Próximo animal">Próximo ›</button></div></dialog>
+<script src="animais.js?v=8"></script><script src="questoes.js?v=8"></script><script src="folhas.js?v=8"></script><script src="jogo.js?v=8"></script>
 </body></html>
