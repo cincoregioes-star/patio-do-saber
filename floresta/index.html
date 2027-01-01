@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Floresta do Saber</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app-192.png"><meta name="theme-color" content="#0f2a16">
+<script src="baixar-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0f2a16;color:#fff;font:16px/1.4 system-ui,Segoe UI,Arial,sans-serif;min-height:100dvh}
+.tela{display:none;max-width:900px;margin:auto;padding:12px;text-align:center}.tela.on{display:block}
+h1{color:#ffd76a;font-size:clamp(30px,7vw,58px);margin:14px 0 6px;text-shadow:0 3px 0 #5a3b00}h2{color:#ffd76a;margin:10px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px}
+.bt{background:linear-gradient(#ffe08a,#d99a1b);color:#3a2500;font-weight:800;font-size:18px;padding:13px 22px;margin:7px;box-shadow:0 4px 0 #8a5e06}
+.bt:disabled{filter:grayscale(1);opacity:.45}
+input{font:inherit;padding:11px;border-radius:10px;border:0;width:min(90%,320px);margin:8px;text-align:center}
+#barra{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-weight:700}
+#barra button{background:#ffffff1f;color:#fff;padding:8px 9px}
+#mesa{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-top:10px}
+@media(min-width:620px){#mesa{grid-template-columns:repeat(4,1fr)}}
+.carta{aspect-ratio:3/4;perspective:700px;background:none;color:inherit;padding:0}
+.in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
+.carta.v .in{transform:rotateY(180deg)}
+.f,.c{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c{background:#7a5309 url(img/verso.webp) center/cover;border:3px solid #ffd76a}
+.f{transform:rotateY(180deg);background:linear-gradient(160deg,#fff6d5,#f1c75b 55%,#fff0bd);color:#2d1d00;border:4px double #a8740c;padding:6px;gap:4px;overflow:hidden}
+.f small{font-size:10px;line-height:1.1;font-weight:800;color:#8a5e06;text-transform:uppercase}
+.f b{font-size:clamp(13px,2.4vw,19px);overflow-wrap:anywhere}
+.f i{width:100%;height:40%;background:center/contain no-repeat}
+.carta.ok .f{box-shadow:0 0 16px #7cff8f;border-color:#1f8a3a}
+#aviso{position:fixed;left:50%;bottom:8px;pointer-events:none;transform:translateX(-50%);background:#08190cf2;border:2px solid #ffd76a;border-radius:16px;padding:10px 16px;width:min(94vw,520px);display:none;z-index:9}
+#mata{position:fixed;inset:0;display:none;background:#0f2a16;z-index:20;overflow:hidden;touch-action:none;cursor:grab}#mata.on{display:block}
+#mundo{position:absolute;left:0;top:0;width:2400px;height:1350px;background:url(img/floresta.webp) center/cover;will-change:transform}
+.bicho{position:absolute;width:170px;height:130px;margin:-65px 0 0 -85px;cursor:pointer;background:none;color:#fff}
+.bicho i{display:block;width:100%;height:100%;background-repeat:no-repeat}
+.bicho span{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);font-size:13px;background:#000a;padding:1px 8px;border-radius:9px;white-space:nowrap}
+#topo{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}#topo>*{pointer-events:auto;background:#08190ce6;color:#fff;padding:9px 13px;border-radius:12px}
+dialog{margin:auto;border:3px solid #ffd76a;border-radius:18px;background:#fff8e4;color:#2d1d00;padding:18px;width:min(92vw,380px);text-align:center}dialog::backdrop{background:#000a}
+#cert{background:#fff8e4;color:#2d1d00;border:8px double #a8740c;border-radius:14px;padding:22px}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:fixed;inset:0}}
+</style></head><body>
+<section class="tela on" id="t0">
+<h1>Floresta do Saber</h1>
+<p>Ache a pergunta e a resposta. Cada par solta dois animais na floresta.<br>3 acertos seguidos dão um <b>coringa</b>!</p>
+<input id="nome" maxlength="40" placeholder="Seu nome (para o certificado)">
+<div><button class="bt" data-ano="2">2º ano</button><button class="bt" data-ano="5">5º ano</button><button class="bt" data-ano="9">9º ano</button></div>
+<button class="bt" id="verm">🌳 Ver a floresta</button><button class="bt" id="som">🔊 Som ligado</button>
+<p><small>Criador: Prof. Carlos Tavares</small></p></section>
+<section class="tela" id="t1"><h2 id="tit"></h2><div id="fases"></div><button class="bt" data-ir="t0">Voltar</button></section>
+<section class="tela" id="t2"><div id="barra"><button data-ir="t1">← Fases</button><span id="placar"></span><button id="coringa"></button><button id="verm2">🌳</button></div><p id="hab"></p><div id="mesa"></div></section>
+<section class="tela" id="t3"><div id="fim"></div></section>
+<div id="aviso" role="status"></div>
+<div id="mata"><div id="mundo"></div><div id="topo"><button id="sair">← Voltar ao jogo</button><span id="cont"></span></div></div>
+<dialog id="ficha"><h2></h2><p></p><p></p><button class="bt">Fechar</button></dialog>
+<script src="animais.js"></script><script src="questoes.js"></script><script src="folhas.js"></script><script src="jogo.js"></script>
+</body></html>

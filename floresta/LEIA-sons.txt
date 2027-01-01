@@ -1,0 +1,55 @@
+SONS QUE VOCÊ PODE ACRESCENTAR (o jogo toca sozinho quando o arquivo existir)
+Música de fundo: som/musica-fundo.mp3
+Sons dos animais (2 a 3 segundos cada): som/bichos/<nome>.mp3
+onca.mp3  ->  Onça-pintada
+tatupeba.mp3  ->  Tatu-peba
+tamandua.mp3  ->  Tamanduá-bandeira
+capivara.mp3  ->  Capivara
+guara.mp3  ->  Lobo-guará
+tatubola.mp3  ->  Tatu-bola
+ema.mp3  ->  Ema
+sagui.mp3  ->  Sagui-de-tufos-brancos
+asabranca.mp3  ->  Asa-branca
+veado.mp3  ->  Veado-catingueiro
+teiu.mp3  ->  Teiú
+jacare.mp3  ->  Jacaré-do-pantanal
+tuiuiu.mp3  ->  Tuiuiú
+preguica.mp3  ->  Preguiça
+caninde.mp3  ->  Arara-canindé
+tucano.mp3  ->  Tucano-toco
+anta.mp3  ->  Anta
+aranha.mp3  ->  Macaco-aranha
+sucuri.mp3  ->  Sucuri-verde
+jabuti.mp3  ->  Jabuti
+ariranha.mp3  ->  Ariranha
+harpia.mp3  ->  Gavião-real (harpia)
+queixada.mp3  ->  Queixada
+sucuarana.mp3  ->  Suçuarana
+uacari.mp3  ->  Uacari
+jacamim.mp3  ->  Jacamim
+leao.mp3  ->  Leão
+elefante.mp3  ->  Elefante-africano
+girafa.mp3  ->  Girafa
+zebra.mp3  ->  Zebra
+rinoceronte.mp3  ->  Rinoceronte-branco
+hipopotamo.mp3  ->  Hipopótamo
+gorila.mp3  ->  Gorila
+chimpanze.mp3  ->  Chimpanzé
+avestruz.mp3  ->  Avestruz
+guepardo.mp3  ->  Guepardo
+hiena.mp3  ->  Hiena-malhada
+suricato.mp3  ->  Suricato
+crocodilo.mp3  ->  Crocodilo-do-nilo
+panda.mp3  ->  Panda-gigante
+tigre.mp3  ->  Tigre-de-bengala
+orangotango.mp3  ->  Orangotango
+pavao.mp3  ->  Pavão
+camelo.mp3  ->  Camelo-bactriano
+canguru.mp3  ->  Canguru-vermelho
+coala.mp3  ->  Coala
+ornitorrinco.mp3  ->  Ornitorrinco
+komodo.mp3  ->  Dragão-de-komodo
+urso.mp3  ->  Urso-polar
+pinguim.mp3  ->  Pinguim-imperador
+lobo.mp3  ->  Lobo-cinzento
+raposa.mp3  ->  Raposa-do-ártico
